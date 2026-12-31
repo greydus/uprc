@@ -1,0 +1,16 @@
+{
+  "name": "uprc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser and Node.js server application for generating illustrative CURP- and RFC-inspired codes.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bulma": "^1.0.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
