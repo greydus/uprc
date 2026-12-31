@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f5">
+    <title>UPRC — POPULATION REGISTRY CODE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/vendor/bulma.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <main class="section app-shell">
+      <div class="container">
+        <header class="topbar">
+          <a class="brand" href="#" aria-label="Uprc home">
+            <span class="brand-mark" aria-hidden="true">u</span>
+            <span>uprc<span class="brand-period">.</span></span>
+          </a>
+          <div class="topbar-actions">
+            <span class="topbar-note"><span class="status-dot"></span> <span data-i18n="localServer">Local server · No data stored</span></span>
+            <div class="language-switch" aria-label="Language">
+              <button type="button" class="language-button is-active" data-language="en" aria-pressed="true">EN</button>
+              <button type="button" class="language-button" data-language="es" aria-pressed="false">ES</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="hero-copy" aria-labelledby="page-title">
+          <p class="eyebrow"><span data-i18n="eyebrow">IDENTITY CODE GENERATOR</span> <span> / </span> <span data-i18n="country">MEXICO</span></p>
+          <h1 id="page-title" data-i18n-html="heroTitle">A CODE THAT TELLS<br class="mobile-break"> YOUR <span>STORY.</span></h1>
+          <p class="intro" data-i18n="intro">Create a sample code inspired by Mexico’s CURP or RFC formats. Your details are sent only to this local server and are not saved.</p>
+        </section>
+
+        <div class="columns is-variable is-6 main-columns">
+          <section class="column is-7" aria-label="Personal details form">
+            <form id="curp-form" class="box form-card" novalidate>
+              <div class="card-heading">
+                <div>
+                  <p class="step-label">01 <span data-i18n="detailsStep">— YOUR DETAILS</span></p>
+                  <h2 data-i18n="basics">Tell us the basics</h2>
+                </div>
+                <span class="required-note" data-i18n="required">* Required</span>
+              </div>
+
+              <fieldset class="field format-options">
+                <legend class="label" data-i18n="codeFormat">Code format</legend>
+                <label class="format-option">
+                  <input type="radio" name="format" value="curp" checked>
+                  <span data-i18n="curpInspired">CURP-inspired</span>
+                </label>
+                <label class="format-option">
+                  <input type="radio" name="format" value="rfc">
+                  <span data-i18n="rfcInspired">RFC-inspired</span>
+                </label>
+              </fieldset>
+
+              <div class="field">
+                <label class="label" for="given-names"><span data-i18n="givenNames">Given name(s)</span> <span>*</span></label>
+                <div class="control">
+                  <input class="input" id="given-names" name="givenNames" autocomplete="given-name" placeholder="e.g. Ana Sofía" data-i18n-placeholder="givenPlaceholder" required>
+                </div>
+              </div>
+
+              <div class="columns is-variable is-3 name-columns">
+                <div class="column">
+                  <div class="field">
+                    <label class="label" for="first-surname"><span data-i18n="firstSurname">First surname</span> <span>*</span></label>
+                    <div class="control">
+                      <input class="input" id="first-surname" name="firstSurname" autocomplete="family-name" placeholder="e.g. García" data-i18n-placeholder="surnamePlaceholder" required>
+                    </div>
+                  </div>
+                </div>
+                <div class="column">
+                  <div class="field">
+                    <label class="label" for="second-surname" data-i18n="secondSurname">Second surname</label>
+                    <div class="control">
+                      <input class="input" id="second-surname" name="secondSurname" placeholder="Optional" data-i18n-placeholder="optional">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="columns is-variable is-3 detail-columns">
+                <div class="column is-5">
+                  <div class="field">
+                    <label class="label" for="birth-date"><span data-i18n="birthDate">Date of birth</span> <span>*</span></label>
+                    <div class="control">
+                      <input class="input" id="birth-date" name="birthDate" type="date" required>
+                    </div>
+                  </div>
+                </div>
+                <div class="column curp-only-field">
+                  <div class="field">
+                    <label class="label" for="sex"><span data-i18n="sex">Sex</span> <span>*</span></label>
+                    <div class="control select is-fullwidth">
+                      <select id="sex" name="sex" required>
+                        <option value="" disabled selected data-i18n="select">Select</option>
+                        <option value="H" data-i18n="male">Male (H)</option>
+                        <option value="M" data-i18n="female">Female (M)</option>
+                        <option value="X" data-i18n="nonBinary">Non-binary / unspecified (X)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field curp-only-field">
+                <label class="label" for="state"><span data-i18n="placeOfBirth">Place of birth</span> <span>*</span></label>
+                <div class="control select is-fullwidth">
+                  <select id="state" name="state" required>
+                    <option value="" disabled selected data-i18n="selectState">Select a state or territory</option>
+                    <option value="AS">Aguascalientes</option>
+                    <option value="BC">Baja California</option>
+                    <option value="BS">Baja California Sur</option>
+                    <option value="CC">Campeche</option>
+                    <option value="CL">Coahuila</option>
+                    <option value="CM">Colima</option>
+                    <option value="CS">Chiapas</option>
+                    <option value="CH">Chihuahua</option>
+                    <option value="DF">Ciudad de México</option>
+                    <option value="DG">Durango</option>
+                    <option value="GT">Guanajuato</option>
+                    <option value="GR">Guerrero</option>
+                    <option value="HG">Hidalgo</option>
+                    <option value="JC">Jalisco</option>
+                    <option value="MC">Estado de México</option>
+                    <option value="MN">Michoacán</option>
+                    <option value="MS">Morelos</option>
+                    <option value="NT">Nayarit</option>
+                    <option value="NL">Nuevo León</option>
+                    <option value="OC">Oaxaca</option>
+                    <option value="PL">Puebla</option>
+                    <option value="QT">Querétaro</option>
+                    <option value="QR">Quintana Roo</option>
+                    <option value="SP">San Luis Potosí</option>
+                    <option value="SL">Sinaloa</option>
+                    <option value="SR">Sonora</option>
+                    <option value="TC">Tabasco</option>
+                    <option value="TS">Tamaulipas</option>
+                    <option value="TL">Tlaxcala</option>
+                    <option value="VZ">Veracruz</option>
+                    <option value="YN">Yucatán</option>
+                    <option value="ZS">Zacatecas</option>
+                    <option value="NE" data-i18n="outsideMexico">Born outside Mexico (NE)</option>
+                  </select>
+                </div>
+              </div>
+
+              <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+              <button class="button is-primary is-fullwidth generate-button" type="submit">
+                <span data-i18n="generate">Generate sample code</span> <span aria-hidden="true">↗</span>
+              </button>
+              <p class="privacy-note"><span aria-hidden="true">◉</span> <span data-i18n="privacy">Your information is processed by the local server and never saved.</span></p>
+            </form>
+          </section>
+
+          <aside class="column is-5 result-column">
+            <div class="result-card" aria-live="polite">
+              <div class="result-topline">
+                <span class="step-label">02 <span data-i18n="codeStep">— YOUR CODE</span></span>
+                <span class="result-icon" aria-hidden="true">✳</span>
+              </div>
+              <div class="result-body">
+                <p class="result-caption" id="result-caption" data-i18n="curpCaption">YOUR SAMPLE CURP-INSPIRED CODE</p>
+                <p class="code-display" id="code-display">••••••••••••••••••</p>
+                <p class="result-hint" id="result-hint" data-i18n="fillDetails">Fill in your details to generate a code.</p>
+                <button class="button copy-button" id="copy-button" type="button" disabled>
+                  <span aria-hidden="true">▢</span> <span data-i18n="copyCode">Copy code</span>
+                </button>
+              </div>
+              <div class="result-foot">
+                <span class="mini-indicator"></span>
+                <span id="format-indicator" data-i18n="curpFormat">CURP-INSPIRED FORMAT</span>
+              </div>
+            </div>
+
+            <div class="notice">
+              <span class="notice-mark" aria-hidden="true">i</span>
+              <p><strong data-i18n="demoOnly">For demonstration only.</strong> <span data-i18n="disclaimer">This tool creates illustrative codes inspired by CURP or RFC structure. They are not official identifiers, do not check government records, and should not be used for identification or tax purposes.</span></p>
+            </div>
+            <p class="format-note"><span class="format-line"></span> <span id="format-length" data-i18n="18characters">18 characters</span> <span>·</span> <span data-i18n="generatedServer">generated on the server</span></p>
+          </aside>
+        </div>
+        <footer class="page-footer">
+          <span>UPRC <span class="footer-slash">/</span> <span data-i18n="footerPrivacy">PERSONAL DATA STAYS PERSONAL</span></span>
+          <span data-i18n="footerInspired">Inspired by Mexico’s CURP and RFC structures</span>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
